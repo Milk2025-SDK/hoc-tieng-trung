@@ -46,6 +46,21 @@
   <p lang="zh-CN">你好！</p>
   <p>Nǐ hǎo!</p>
   <p>Xin chào!</p>
+  <button type="button" id="nghe-cau-chao">Nghe câu chào</button>
+
+<script>
+  const nutNgheCauChao = document.getElementById('nghe-cau-chao');
+
+  nutNgheCauChao.addEventListener('click', () => {
+    // Chọn tiếng Trung phổ thông và đọc chậm hơn một chút.
+    const cauChao = new SpeechSynthesisUtterance('你好！');
+    cauChao.lang = 'zh-CN';
+    cauChao.rate = 0.85;
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(cauChao);
+  });
+</script>
   <!-- Câu hỏi và câu trả lời khi làm quen. -->
 <p lang="zh-CN">你叫什么<button type="button" id="tu-mingzi"
   aria-expanded="false" aria-controls="nghia-mingzi">名字</button>？</p>
