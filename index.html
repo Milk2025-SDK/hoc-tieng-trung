@@ -61,6 +61,30 @@
     window.speechSynthesis.speak(cauChao);
   });
 </script>
+<form id="bai-nghe-pinyin">
+  <label for="dap-an-pinyin">Gõ pinyin bạn vừa nghe</label>
+  <input id="dap-an-pinyin" type="text" required>
+  <button type="submit">Kiểm tra</button>
+  <p id="ket-qua-pinyin" role="status"></p>
+</form>
+
+<script>
+  const baiNghe = document.getElementById('bai-nghe-pinyin');
+  const dapAnPinyin = document.getElementById('dap-an-pinyin');
+  const ketQuaPinyin = document.getElementById('ket-qua-pinyin');
+
+  baiNghe.addEventListener('submit', (suKien) => {
+    // Giữ nguyên trang khi bấm Kiểm tra.
+    suKien.preventDefault();
+
+    const cauTraLoi = dapAnPinyin.value.trim().toLowerCase();
+    const dung = cauTraLoi === 'ni hao' || cauTraLoi === 'nǐ hǎo';
+
+    ketQuaPinyin.textContent = dung
+      ? 'Đúng rồi! 你好！ · Nǐ hǎo! · Xin chào!'
+      : 'Nghe lại và thử gõ hai tiếng, cách nhau bằng một dấu cách.';
+  });
+</script>
   <!-- Câu hỏi và câu trả lời khi làm quen. -->
 <p lang="zh-CN">你叫什么<button type="button" id="tu-mingzi"
   aria-expanded="false" aria-controls="nghia-mingzi">名字</button>？</p>
@@ -148,5 +172,68 @@
   });
 </script>
 </details>
+<h2>Gõ chữ Hán bằng Pinyin</h2>
+
+<form id="bai-go-chu-han">
+  <label for="dap-an-chu-han">Nhập chữ Hán cho Nǐ hǎo! · Xin chào!</label>
+  <input id="dap-an-chu-han" lang="zh-CN" autocomplete="off" required>
+  <button type="submit">Kiểm tra chữ Hán</button>
+  <p id="ket-qua-chu-han" role="status"></p>
+</form>
+
+<script>
+  const baiGoChuHan = document.getElementById('bai-go-chu-han');
+  const dapAnChuHan = document.getElementById('dap-an-chu-han');
+  const ketQuaChuHan = document.getElementById('ket-qua-chu-han');
+
+  baiGoChuHan.addEventListener('submit', (suKien) => {
+    suKien.preventDefault();
+
+    // Chấp nhận câu chào có hoặc không có dấu chấm than.
+    const cauTraLoi = dapAnChuHan.value.trim().replace(/[!！]$/, '');
+    ketQuaChuHan.textContent = cauTraLoi === '你好'
+      ? 'Đúng rồi! 你好！ · Nǐ hǎo! · Xin chào!'
+      : 'Gõ nihao bằng bàn phím Pinyin, rồi chọn chữ Hán trong gợi ý.';
+  });
+</script>
 </body>
+<h2>Luyện viết</h2>
+<p><span lang="zh-CN">你</span> · nǐ · bạn</p>
+
+<div id="o-viet-ni" style="width: 160px; border: 1px solid #c5d6d2;"></div>
+<button type="button" id="xem-net-ni">Xem thứ tự nét</button>
+
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+<script>
+  // Hiện khung chữ để bạn theo dõi từng nét khi bấm nút.
+  const chuNi = HanziWriter.create('o-viet-ni', '你', {
+    width: 160,
+    height: 160,
+    padding: 12,
+    showCharacter: false,
+    showOutline: true
+  });
+
+  document.getElementById('xem-net-ni').addEventListener('click', () => {
+    chuNi.animateCharacter();
+  });
+</script>
+<button type="button" id="tap-viet-ni">Tập viết chữ 你</button>
+<p id="ket-qua-viet-ni" role="status"></p>
+
+<script>
+  const ketQuaVietNi = document.getElementById('ket-qua-viet-ni');
+
+  document.getElementById('tap-viet-ni').addEventListener('click', () => {
+    ketQuaVietNi.textContent = 'Tô từng nét trong khung chữ phía trên.';
+
+    // Gợi ý nét đúng sau hai lần tô sai.
+    chuNi.quiz({
+      showHintAfterMisses: 2,
+      onComplete: () => {
+        ketQuaVietNi.textContent = 'Bạn đã viết xong chữ 你 · nǐ · bạn!';
+      }
+    });
+  });
+</script>
 </html>
