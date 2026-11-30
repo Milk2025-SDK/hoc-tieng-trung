@@ -49,17 +49,18 @@
   <button type="button" id="nghe-cau-chao">Nghe câu chào</button>
 
 <script>
-  const nutNgheCauChao = document.getElementById('nghe-cau-chao');
-
-  nutNgheCauChao.addEventListener('click', () => {
-    // Chọn tiếng Trung phổ thông và đọc chậm hơn một chút.
+  function phatCauChao() {
+    // Đọc câu chào bằng tiếng Trung phổ thông.
     const cauChao = new SpeechSynthesisUtterance('你好！');
     cauChao.lang = 'zh-CN';
     cauChao.rate = 0.85;
 
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(cauChao);
-  });
+  }
+
+  document.getElementById('nghe-cau-chao')
+    .addEventListener('click', phatCauChao);
 </script>
 <form id="bai-nghe-pinyin">
   <label for="dap-an-pinyin">Gõ pinyin bạn vừa nghe</label>
@@ -196,7 +197,63 @@
       : 'Gõ nihao bằng bàn phím Pinyin, rồi chọn chữ Hán trong gợi ý.';
   });
 </script>
-</body>
+<h2>Luyện nói</h2>
+<p><span lang="zh-CN">你好！</span> · Nǐ hǎo! · Xin chào!</p>
+<button type="button" id="nghe-mau-luyen-noi">Nghe mẫu</button>
+
+<script>
+  document.getElementById('nghe-mau-luyen-noi')
+    .addEventListener('click', phatCauChao);
+</script>
+<button type="button" id="bat-dau-thu-am">Thu âm 5 giây</button>
+<p id="trang-thai-thu-am" role="status"></p>
+<audio id="nghe-ban-thu" controls hidden></audio>
+
+<script>
+  const nutThuAm = document.getElementById('bat-dau-thu-am');
+  const trangThaiThuAm = document.getElementById('trang-thai-thu-am');
+  const banThu = document.getElementById('nghe-ban-thu');
+
+  nutThuAm.addEventListener('click', async () => {
+    nutThuAm.disabled = true;
+    banThu.pause();
+    let luongMic;
+
+    try {
+      luongMic = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mayThu = new MediaRecorder(luongMic);
+      let duLieuThu;
+
+      mayThu.ondataavailable = (suKien) => {
+        duLieuThu = suKien.data;
+      };
+
+      mayThu.onstop = () => {
+        // Nhả mic và đưa bản thu vào trình phát trên trang.
+        luongMic.getTracks().forEach((kenh) => kenh.stop());
+        if (duLieuThu?.size) {
+          if (banThu.src) URL.revokeObjectURL(banThu.src);
+          banThu.src = URL.createObjectURL(duLieuThu);
+          banThu.hidden = false;
+          trangThaiThuAm.textContent = 'Thu xong. Bấm ▶ để nghe lại.';
+        } else {
+          trangThaiThuAm.textContent = 'Chưa có bản thu. Bạn thử lại nhé.';
+        }
+        nutThuAm.disabled = false;
+      };
+
+      mayThu.start();
+      trangThaiThuAm.textContent = 'Đang thu. Hãy nói Nǐ hǎo!';
+      setTimeout(() => {
+        if (mayThu.state === 'recording') mayThu.stop();
+      }, 5000);
+    } catch (loi) {
+      luongMic?.getTracks().forEach((kenh) => kenh.stop());
+      trangThaiThuAm.textContent = `Chưa thu được âm (${loi.name}).`;
+      nutThuAm.disabled = false;
+    }
+  });
+</script>
 <h2>Luyện viết</h2>
 <p><span lang="zh-CN">你</span> · nǐ · bạn</p>
 
@@ -236,4 +293,5 @@
     });
   });
 </script>
+</body>
 </html>
