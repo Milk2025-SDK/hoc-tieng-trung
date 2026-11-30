@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+  <style>
+  /* Giữ nội dung gọn trên máy tính và chừa lề trên điện thoại. */
+  body {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+    font: 1rem/1.6 system-ui, sans-serif;
+    color: #172523;
+    background: #f5f8f7;
+  }
+
+  p[lang="zh-CN"] {
+    font-size: 1.35rem;
+  }
+
+  /* Làm thẻ và các nút dễ chạm hơn. */
+  details {
+    padding: 12px 16px;
+    border: 1px solid #c5d6d2;
+    border-radius: 12px;
+    background: white;
+  }
+
+  button,
+  summary {
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  button {
+    padding: 0 12px;
+    font: inherit;
+  }
+</style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học tiếng Trung</title>
+</head>
+<body>
+  <h1>Học tiếng Trung</h1>
+
+  <!-- Câu chào đầu tiên gồm chữ Hán, pinyin và nghĩa tiếng Việt. -->
+  <p lang="zh-CN">你好！</p>
+  <p>Nǐ hǎo!</p>
+  <p>Xin chào!</p>
+  <!-- Câu hỏi và câu trả lời khi làm quen. -->
+<p lang="zh-CN">你叫什么<button type="button" id="tu-mingzi"
+  aria-expanded="false" aria-controls="nghia-mingzi">名字</button>？</p>
+
+<p id="nghia-mingzi" hidden>
+  <span lang="zh-CN">名字</span> · míngzi · tên
+</p>
+
+<script>
+  // Bấm vào từ để hiện hoặc ẩn nghĩa.
+  const nutTu = document.getElementById('tu-mingzi');
+  const nghiaTu = document.getElementById('nghia-mingzi');
+
+  nutTu.addEventListener('click', () => {
+    nghiaTu.hidden = !nghiaTu.hidden;
+    nutTu.setAttribute('aria-expanded', String(!nghiaTu.hidden));
+  });
+</script>
+<p>Nǐ jiào shénme míngzi?</p>
+<p>Bạn tên gì?</p>
+
+<p lang="zh-CN">我叫安。</p>
+<p>Wǒ jiào Ān.</p>
+<p>Tôi tên An.</p>
+<p>
+  <label>
+    <input type="checkbox" id="hoan-thanh-bai-chao-hoi">
+    Tôi đã hoàn thành bài chào hỏi
+  </label>
+</p>
+
+<script>
+  const oHoanThanh = document.getElementById('hoan-thanh-bai-chao-hoi');
+  const tenMucLuuTienDo = 'hoc-tieng-trung:bai-chao-hoi:hoan-thanh';
+
+  // Khôi phục dấu tích khi mở lại trang.
+  oHoanThanh.checked = localStorage.getItem(tenMucLuuTienDo) === 'true';
+
+  // Lưu trạng thái mỗi khi bạn tích hoặc bỏ tích.
+  oHoanThanh.addEventListener('change', () => {
+    localStorage.setItem(tenMucLuuTienDo, String(oHoanThanh.checked));
+  });
+</script>
+<h2>Ôn từ</h2>
+<p>Đọc từ bên dưới và thử nhớ cách đọc, nghĩa tiếng Việt. Sau đó bấm vào từ để xem đáp án.</p>
+
+<!-- Bấm vào từ để mở hoặc đóng đáp án. -->
+ <p id="so-the-can-on" aria-live="polite">1 thẻ cần ôn.</p>
+<details>
+  <summary><span lang="zh-CN">名字</span></summary>
+  <p>míngzi · tên</p>
+  <button type="button" data-phut-on="10">Quên</button>
+<button type="button" data-phut-on="1440">Khó</button>
+<button type="button" data-phut-on="4320">Nhớ</button>
+<p id="lich-on" aria-live="polite"></p>
+
+<script>
+    const lichOn = document.getElementById('lich-on');
+  const cacNutDanhGia = document.querySelectorAll('[data-phut-on]');
+  const tenMucLuu = 'hoc-tieng-trung:lich-on:mingzi';
+
+  function hienLichOn(mocThoiGian) {
+        const denHan = mocThoiGian <= Date.now();
+    document.getElementById('so-the-can-on').textContent =
+      denHan ? '1 thẻ cần ôn.' : '0 thẻ cần ôn.';
+    const ngayOn = new Date(mocThoiGian);
+    lichOn.textContent = `Ôn lại vào ${ngayOn.toLocaleString('vi-VN')}.`;
+  }
+
+  // Đọc lịch đã lưu khi mở trang.
+  const lichDaLuu = localStorage.getItem(tenMucLuu);
+  if (lichDaLuu !== null) {
+    hienLichOn(Number(lichDaLuu));
+  }
+
+  cacNutDanhGia.forEach((nut) => {
+    nut.addEventListener('click', () => {
+      const soPhut = Number(nut.dataset.phutOn);
+      const mocThoiGian = Date.now() + soPhut * 60_000;
+
+      // Lưu giờ ôn mới vào bộ nhớ của trình duyệt.
+      localStorage.setItem(tenMucLuu, String(mocThoiGian));
+      hienLichOn(mocThoiGian);
+    });
+  });
+</script>
+</details>
+</body>
+</html>
