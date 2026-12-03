@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="vi">
+  <head>
+  <meta charset="utf-8">
   <style>
   /* Giữ nội dung gọn trên máy tính và chừa lề trên điện thoại. */
   body {
@@ -34,13 +36,30 @@
     font: inherit;
   }
 </style>
-<head>
-  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Học tiếng Trung</title>
 </head>
 <body>
   <h1>Học tiếng Trung</h1>
+  <section>
+  <h2>Pinyin và bốn thanh điệu</h2>
+  <p>Pinyin ghi cách đọc tiếng Trung bằng chữ cái. Dấu trên nguyên âm cho biết giọng đi ngang, lên hay xuống.</p>
+
+  <ul>
+  <li><strong>Thanh 1 — cao và ngang.</strong> <span lang="zh-CN">妈</span> · mā · mẹ
+    <button type="button" data-thanh-dieu="妈" aria-label="Nghe thanh 1">Nghe</button>
+  </li>
+  <li><strong>Thanh 2 — đi lên.</strong> <span lang="zh-CN">麻</span> · má · tê
+    <button type="button" data-thanh-dieu="麻" aria-label="Nghe thanh 2">Nghe</button>
+  </li>
+  <li><strong>Thanh 3 — hạ thấp rồi lên khi đọc riêng.</strong> <span lang="zh-CN">马</span> · mǎ · ngựa
+    <button type="button" data-thanh-dieu="马" aria-label="Nghe thanh 3">Nghe</button>
+  </li>
+  <li><strong>Thanh 4 — đi xuống nhanh.</strong> <span lang="zh-CN">骂</span> · mà · mắng
+    <button type="button" data-thanh-dieu="骂" aria-label="Nghe thanh 4">Nghe</button>
+  </li>
+</ul>
+</section>
 
   <!-- Câu chào đầu tiên gồm chữ Hán, pinyin và nghĩa tiếng Việt. -->
   <p lang="zh-CN">你好！</p>
@@ -49,18 +68,28 @@
   <button type="button" id="nghe-cau-chao">Nghe câu chào</button>
 
 <script>
-  function phatCauChao() {
-    // Đọc câu chào bằng tiếng Trung phổ thông.
-    const cauChao = new SpeechSynthesisUtterance('你好！');
-    cauChao.lang = 'zh-CN';
-    cauChao.rate = 0.85;
+  function phatTiengTrung(noiDung) {
+    // Đọc chữ Hán bằng giọng tiếng Trung phổ thông.
+    const cauDoc = new SpeechSynthesisUtterance(noiDung);
+    cauDoc.lang = 'zh-CN';
+    cauDoc.rate = 0.85;
 
     window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(cauChao);
+    window.speechSynthesis.speak(cauDoc);
+  }
+
+  function phatCauChao() {
+    phatTiengTrung('你好！');
   }
 
   document.getElementById('nghe-cau-chao')
     .addEventListener('click', phatCauChao);
+
+  document.querySelectorAll('[data-thanh-dieu]').forEach((nut) => {
+    nut.addEventListener('click', () => {
+      phatTiengTrung(nut.dataset.thanhDieu);
+    });
+  });
 </script>
 <form id="bai-nghe-pinyin">
   <label for="dap-an-pinyin">Gõ pinyin bạn vừa nghe</label>
