@@ -40,6 +40,7 @@
   <title>Học tiếng Trung</title>
 </head>
 <body>
+  <p><a href="index.html">Về lộ trình HSK 1–6</a></p>
   <h1>Học tiếng Trung</h1>
   <section>
   <h2>Pinyin và bốn thanh điệu</h2>
@@ -158,50 +159,74 @@
     localStorage.setItem(tenMucLuuTienDo, String(oHoanThanh.checked));
   });
 </script>
+<section id="bai-cam-on">
+  <h2>Cảm ơn và đáp lại</h2>
+
+  <p><span lang="zh-CN">谢谢！</span> · Xièxie! · Cảm ơn!</p>
+  <button type="button" data-cau-doc="谢谢！">Nghe lời cảm ơn</button>
+
+  <p><span lang="zh-CN">不客气！</span> · Bú kèqi! · Không có gì!</p>
+  <button type="button" data-cau-doc="不客气！">Nghe lời đáp</button>
+</section>
+
+<script>
+  // Dùng lại phần phát âm cho hai câu mới.
+  document.querySelectorAll('#bai-cam-on [data-cau-doc]').forEach((nut) => {
+    nut.addEventListener('click', () => phatTiengTrung(nut.dataset.cauDoc));
+  });
+</script>
 <h2>Ôn từ</h2>
 <p>Đọc từ bên dưới và thử nhớ cách đọc, nghĩa tiếng Việt. Sau đó bấm vào từ để xem đáp án.</p>
 
-<!-- Bấm vào từ để mở hoặc đóng đáp án. -->
- <p id="so-the-can-on" aria-live="polite">1 thẻ cần ôn.</p>
-<details>
+<p id="so-the-can-on" role="status"></p>
+
+<details data-tu-on="mingzi">
   <summary><span lang="zh-CN">名字</span></summary>
   <p>míngzi · tên</p>
   <button type="button" data-phut-on="10">Quên</button>
-<button type="button" data-phut-on="1440">Khó</button>
-<button type="button" data-phut-on="4320">Nhớ</button>
-<p id="lich-on" aria-live="polite"></p>
+  <button type="button" data-phut-on="1440">Khó</button>
+  <button type="button" data-phut-on="4320">Nhớ</button>
+  <p data-lich-the role="status"></p>
+</details>
 
 <script>
-    const lichOn = document.getElementById('lich-on');
-  const cacNutDanhGia = document.querySelectorAll('[data-phut-on]');
-  const tenMucLuu = 'hoc-tieng-trung:lich-on:mingzi';
+  const cacTheOn = [...document.querySelectorAll('[data-tu-on]')];
+  const dongSoThe = document.getElementById('so-the-can-on');
 
-  function hienLichOn(mocThoiGian) {
-        const denHan = mocThoiGian <= Date.now();
-    document.getElementById('so-the-can-on').textContent =
-      denHan ? '1 thẻ cần ôn.' : '0 thẻ cần ôn.';
-    const ngayOn = new Date(mocThoiGian);
-    lichOn.textContent = `Ôn lại vào ${ngayOn.toLocaleString('vi-VN')}.`;
+  function capNhatSoTheCanOn() {
+    const bayGio = Date.now();
+    const soThe = cacTheOn.filter((the) => {
+      return Number(the.dataset.lanOn || 0) <= bayGio;
+    }).length;
+    dongSoThe.textContent = `${soThe} thẻ cần ôn.`;
   }
 
-  // Đọc lịch đã lưu khi mở trang.
-  const lichDaLuu = localStorage.getItem(tenMucLuu);
-  if (lichDaLuu !== null) {
-    hienLichOn(Number(lichDaLuu));
-  }
+  cacTheOn.forEach((the) => {
+    // Mỗi thẻ có một tên lưu riêng. Thẻ 名字 giữ tên lưu cũ.
+    const tenMucLuu = `hoc-tieng-trung:lich-on:${the.dataset.tuOn}`;
+    const dongLich = the.querySelector('[data-lich-the]');
 
-  cacNutDanhGia.forEach((nut) => {
-    nut.addEventListener('click', () => {
-      const soPhut = Number(nut.dataset.phutOn);
-      const mocThoiGian = Date.now() + soPhut * 60_000;
+    function hienLichThe(mocThoiGian) {
+      the.dataset.lanOn = String(mocThoiGian);
+      const ngayOn = new Date(mocThoiGian);
+      dongLich.textContent = `Ôn lại vào ${ngayOn.toLocaleString('vi-VN')}.`;
+    }
 
-      // Lưu giờ ôn mới vào bộ nhớ của trình duyệt.
-      localStorage.setItem(tenMucLuu, String(mocThoiGian));
-      hienLichOn(mocThoiGian);
+    const lichDaLuu = Number(localStorage.getItem(tenMucLuu));
+    if (lichDaLuu > 0) hienLichThe(lichDaLuu);
+
+    the.querySelectorAll('[data-phut-on]').forEach((nut) => {
+      nut.addEventListener('click', () => {
+        const mocThoiGian = Date.now() + Number(nut.dataset.phutOn) * 60_000;
+        localStorage.setItem(tenMucLuu, String(mocThoiGian));
+        hienLichThe(mocThoiGian);
+        capNhatSoTheCanOn();
+      });
     });
   });
+
+  capNhatSoTheCanOn();
 </script>
-</details>
 <h2>Gõ chữ Hán bằng Pinyin</h2>
 
 <form id="bai-go-chu-han">
