@@ -1,0 +1,27 @@
+// Hai lời thoại gợi mở cho từng bài, ghép với phản hồi theo chủ đề.
+window.HSK_TALKS = [
+['你叫什么名字？|Nǐ jiào shénme míngzi?|Bạn tên gì?','你呢？|Nǐ ne?|Còn bạn?'],
+['你家有几口人？|Nǐ jiā yǒu jǐ kǒu rén?|Nhà bạn có mấy người?','你姐姐做什么工作？|Nǐ jiějie zuò shénme gōngzuò?|Chị bạn làm nghề gì?'],
+['你想喝什么？|Nǐ xiǎng hē shénme?|Bạn muốn uống gì?','谢谢你！|Xièxie nǐ!|Cảm ơn bạn!'],
+['你什么时候去学校？|Nǐ shénme shíhou qù xuéxiào?|Khi nào bạn đến trường?','现在几点？|Xiànzài jǐ diǎn?|Bây giờ là mấy giờ?'],
+['我们怎么去？|Wǒmen zěnme qù?|Chúng ta đi thế nào?','什么时候联系他？|Shénme shíhou liánxì tā?|Khi nào liên lạc với anh ấy?'],
+['哪件更便宜？|Nǎ jiàn gèng piányi?|Cái nào rẻ hơn?','你为什么选那件？|Nǐ wèishénme xuǎn nà jiàn?|Sao bạn chọn cái kia?'],
+['我想聊聊旅行。|Wǒ xiǎng liáoliao lǚxíng.|Tôi muốn nói chuyện du lịch.','你去过北京吗？|Nǐ qùguo Běijīng ma?|Bạn từng đến Bắc Kinh chưa?'],
+['周末有什么计划？|Zhōumò yǒu shénme jìhuà?|Cuối tuần có kế hoạch gì?','运动以后呢？|Yùndòng yǐhòu ne?|Thế còn sau khi tập?'],
+['医生怎么说？|Yīshēng zěnme shuō?|Bác sĩ nói sao?','明天还发烧怎么办？|Míngtiān hái fāshāo zěnme bàn?|Mai vẫn sốt thì làm sao?'],
+['你在找什么？|Nǐ zài zhǎo shénme?|Bạn đang tìm gì?','后来找到了吗？|Hòulái zhǎodào le ma?|Sau đó tìm thấy chưa?'],
+['你怎么练中文？|Nǐ zěnme liàn Zhōngwén?|Bạn luyện tiếng Trung thế nào?','最近有进步吗？|Zuìjìn yǒu jìnbù ma?|Gần đây có tiến bộ không?'],
+['为什么要改时间？|Wèishénme yào gǎi shíjiān?|Vì sao cần đổi giờ?','那你建议哪一天？|Nà nǐ jiànyì nǎ yì tiān?|Vậy bạn đề nghị ngày nào?'],
+['网购有哪些好处？|Wǎnggòu yǒu nǎxiē hǎochu?|Mua trên mạng có lợi gì?','你怎样判断质量？|Nǐ zěnyàng pànduàn zhìliàng?|Bạn đánh giá chất lượng thế nào?'],
+['为什么应聘这个岗位？|Wèishénme yìngpìn zhège gǎngwèi?|Vì sao bạn ứng tuyển vị trí này?','你为面试做了什么准备？|Nǐ wèi miànshì zuòle shénme zhǔnbèi?|Bạn chuẩn bị gì cho phỏng vấn?'],
+['你建议怎么出行？|Nǐ jiànyì zěnme chūxíng?|Bạn đề nghị đi lại thế nào?','少开车有什么好处？|Shǎo kāichē yǒu shénme hǎochu?|Bớt lái xe có lợi gì?'],
+['列车怎么了？|Lièchē zěnme le?|Chuyến tàu gặp chuyện gì?','你们接下来怎么办？|Nǐmen jiēxiàlái zěnme bàn?|Tiếp theo các bạn làm gì?'],
+['为什么要比较报道？|Wèishénme yào bǐjiào bàodào?|Vì sao cần so sánh bản tin?','转发之前该做什么？|Zhuǎnfā zhīqián gāi zuò shénme?|Trước khi chia sẻ nên làm gì?'],
+['为什么分段学习？|Wèishénme fēnduàn xuéxí?|Vì sao chia buổi học thành từng đoạn?','休息有什么用？|Xiūxi yǒu shénme yòng?|Nghỉ giải lao có ích gì?'],
+['远程工作带来了什么变化？|Yuǎnchéng gōngzuò dàilái le shénme biànhuà?|Làm việc từ xa mang lại thay đổi gì?','团队合作的前提是什么？|Tuánduì hézuò de qiántí shì shénme?|Điều kiện để nhóm phối hợp là gì?'],
+['改造时要兼顾什么？|Gǎizào shí yào jiāngù shénme?|Khi cải tạo cần cân nhắc những gì?','只重视旅游会怎样？|Zhǐ zhòngshì lǚyóu huì zěnyàng?|Chỉ chú trọng du lịch thì sao?'],
+['指标能说明什么？|Zhǐbiāo néng shuōmíng shénme?|Chỉ số cho biết điều gì?','忽视采集条件有何风险？|Hūshì cǎijí tiáojiàn yǒu hé fēngxiǎn?|Bỏ qua điều kiện thu thập có rủi ro gì?'],
+['推荐机制怎样影响选择？|Tuījiàn jīzhì zěnyàng yǐngxiǎng xuǎnzé?|Cơ chế gợi ý ảnh hưởng lựa chọn thế nào?','过度依赖它会怎样？|Guòdù yīlài tā huì zěnyàng?|Quá phụ thuộc vào nó thì sao?'],
+['个人选择总对社区有利吗？|Gèrén xuǎnzé zǒng duì shèqū yǒulì ma?|Lựa chọn cá nhân luôn có lợi cho cộng đồng sao?','协调利益需要什么？|Xiétiáo lìyì xūyào shénme?|Điều hòa lợi ích cần gì?'],
+['研究的价值在哪里？|Yánjiū de jiàzhí zài nǎlǐ?|Giá trị của nghiên cứu nằm ở đâu?','什么样的证据更有说服力？|Shénme yàng de zhèngjù gèng yǒu shuōfúlì?|Bằng chứng như thế nào thuyết phục hơn?']
+];
